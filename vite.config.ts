@@ -6,8 +6,6 @@ export default defineConfig({
   server: {
     host: '0.0.0.0',
     port: 5173,
-    allowedHosts: [
-      'school-management-11-9e5d.onrender.com'
-    ]
+    allowedHosts: ['.onrender.com']
   }
 })
