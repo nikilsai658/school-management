@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/useAuth'
 import { SCHOOL_NAME } from '../lib/constants'
@@ -6,6 +7,7 @@ import schoolLogo from '../assets/schoollogo.png'
 export default function Layout() {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
+  const [mobileNavOpen, setMobileNavOpen] = useState(false)
 
   const handleLogout = () => {
     logout()
@@ -17,16 +19,35 @@ export default function Layout() {
 
   return (
     <div className="app-shell">
-      <aside className="sidebar">
+      <aside className={`sidebar${mobileNavOpen ? ' sidebar-open' : ''}`}>
         <div className="brand">
           <img className="brand-mark brand-logo" src={schoolLogo} alt="Shanthinikethan School logo" />
           <div>
             <div className="brand-name">{SCHOOL_NAME}</div>
             <div className="brand-sub">Management System</div>
           </div>
+          <button
+            className="mobile-nav-toggle"
+            type="button"
+            aria-label={mobileNavOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileNavOpen}
+            aria-controls="primary-navigation"
+            onClick={() => setMobileNavOpen((open) => !open)}
+          >
+            <span className="mobile-nav-icon" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
+          </button>
         </div>
 
-        <nav className="nav">
+        <nav
+          className={`nav${mobileNavOpen ? ' nav-open' : ''}`}
+          id="primary-navigation"
+          aria-label="Primary navigation"
+          onClick={() => setMobileNavOpen(false)}
+        >
           {user?.role === 'admin' ? (
             <>
               <NavLink to="/admin" end className={linkClass}>Dashboard</NavLink>

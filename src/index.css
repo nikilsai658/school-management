@@ -41,6 +41,7 @@ code {
 }
 
 .brand { display: flex; align-items: center; gap: 12px; padding: 0 8px 28px; }
+.mobile-nav-toggle { display: none; }
 
 .brand-mark {
   width: 40px;
@@ -719,9 +720,61 @@ code {
 
 @media (max-width: 760px) {
   .app-shell { flex-direction: column; }
-  .sidebar { width: 100%; height: auto; position: static; padding: 16px; }
-  .nav { flex-direction: row; flex-wrap: wrap; }
-  .sidebar-footer { margin-top: 12px; }
+  .sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    width: 100%;
+    height: auto;
+    padding: 12px 16px;
+  }
+  .brand { padding: 0; min-width: 0; }
+  .brand > div { min-width: 0; }
+  .brand-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mobile-nav-toggle {
+    display: grid;
+    flex: 0 0 42px;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    margin-left: auto;
+    padding: 0;
+    border: 1px solid #374151;
+    border-radius: 10px;
+    background: #1f2937;
+    color: #fff;
+    cursor: pointer;
+  }
+  .mobile-nav-toggle:hover { background: #374151; }
+  .mobile-nav-toggle:focus-visible { outline: 2px solid #60a5fa; outline-offset: 2px; }
+  .mobile-nav-icon { display: flex; width: 18px; height: 14px; flex-direction: column; justify-content: space-between; }
+  .mobile-nav-icon span { width: 100%; height: 2px; border-radius: 2px; background: currentColor; transition: transform 0.2s, opacity 0.2s; }
+  .mobile-nav-toggle[aria-expanded='true'] .mobile-nav-icon span:first-child { transform: translateY(6px) rotate(45deg); }
+  .mobile-nav-toggle[aria-expanded='true'] .mobile-nav-icon span:nth-child(2) { opacity: 0; }
+  .mobile-nav-toggle[aria-expanded='true'] .mobile-nav-icon span:last-child { transform: translateY(-6px) rotate(-45deg); }
+  .nav {
+    display: none;
+    flex: initial;
+    flex-direction: column;
+    gap: 4px;
+    max-height: min(60vh, 30rem);
+    margin-top: 12px;
+    padding-top: 12px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-top: 1px solid #1f2937;
+  }
+  .nav.nav-open { display: flex; }
+  .nav-link { min-height: 44px; padding: 12px 14px; }
+  .sidebar-footer { display: none; margin-top: 12px; padding-top: 12px; }
+  .sidebar.sidebar-open .sidebar-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .sidebar-footer .user-pill { min-width: 0; padding: 0; }
+  .sidebar-footer .user-meta { overflow: hidden; }
   .page { padding: 24px 18px 40px; }
   .form-grid { grid-template-columns: 1fr; }
 }
@@ -1593,6 +1646,64 @@ code {
   font-size: 14px;
 }
 
+@media (max-width: 760px) {
+  .main { width: 100%; }
+  .page { width: 100%; min-width: 0; padding: 24px 18px 40px; }
+  .page-header.row { align-items: flex-start; }
+  .page-header.row > :first-child { min-width: 0; }
+  .page-header h1 { font-size: 25px; }
+  .panel { padding: 18px; }
+  .panel-header { align-items: flex-start; flex-wrap: wrap; }
+  .form-actions, .form-inline-actions { flex-wrap: wrap; }
+  .table-wrap { max-width: 100%; overscroll-behavior-x: contain; }
+  .list-item { flex-wrap: wrap; gap: 10px; }
+  .list-title-row { min-width: 0; flex-wrap: wrap; }
+  .list-meta { white-space: normal; }
+  .list-meta-col { align-items: flex-start; }
+  .profile-row { align-items: flex-start; }
+  .profile-row strong { min-width: 0; overflow-wrap: anywhere; }
+  .class-map-grid, .teacher-class-grid, .teacher-subject-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .teacher-context-banner { align-items: flex-start; flex-wrap: wrap; }
+  .report, .marksheet { padding: 18px; }
+  .professional-report { padding: 20px 16px 18px; }
+  .academic-letterhead { grid-template-columns: 52px minmax(0, 1fr); gap: 12px; }
+  .school-crest { width: 48px; height: 48px; font-size: 16px; }
+  .school-letterhead-text { min-width: 0; }
+  .school-letterhead-text h2 { font-size: 18px; overflow-wrap: anywhere; }
+  .report-session { grid-column: 1 / -1; text-align: left; }
+  .report-title-row { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .report-title-row h3 { overflow-wrap: anywhere; }
+  .report-student .value { overflow-wrap: anywhere; }
+  .report-summary, .professional-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .report-signatures { grid-template-columns: 1fr; gap: 16px; margin-top: 24px; }
+  .report-header { flex-direction: column; }
+  .report-badge { white-space: normal; }
+  .marksheet-letterhead { gap: 12px; }
+  .marksheet-logo { width: 56px; height: 56px; }
+  .marksheet-letterhead > div { min-width: 0; }
+  .marksheet-letterhead h2 { font-size: 18px; overflow-wrap: anywhere; }
+  .sidebar-footer .btn { min-height: 40px; }
+}
+
+@media (max-width: 480px) {
+  .page { padding: 20px 14px 32px; }
+  .page-header h1 { font-size: 23px; }
+  .page-header .btn { width: 100%; }
+  .panel { padding: 16px; }
+  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .stat-card { padding: 15px; }
+  .stat-value { font-size: 23px; }
+  .report, .marksheet, .professional-report { padding: 16px; }
+  .report-student, .professional-student { grid-template-columns: minmax(0, 1fr); }
+  .report-summary, .professional-summary { grid-template-columns: minmax(0, 1fr); }
+  .login-page { padding: 16px; }
+  .login-card { padding: 24px 20px; }
+  .login-brand { margin-bottom: 20px; }
+  .dialog-header, .dialog-body, .dialog-footer { padding-left: 16px; padding-right: 16px; }
+  .calendar-day { min-height: 52px; }
+}
 
 
 
