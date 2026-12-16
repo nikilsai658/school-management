@@ -5,6 +5,6 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react()],
   server: {
-    allowedHosts: ['school-management-bb.onrender.com'],
+    allowedHosts: ['school-management-back-mmqz.onrender.com'],
   },
 })
