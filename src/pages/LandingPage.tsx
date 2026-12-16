@@ -119,12 +119,6 @@ const trustItems = ['Secure role access', 'Live academic records', 'Role-based d
 export default function LandingPage() {
   return (
     <div className="lp-root">
-      <div className="lp-announcement">
-        <span className="lp-announcement-dot" />
-        Configured for {SCHOOL_NAME}
-        <Link to="/login">Open dashboard <ArrowIcon /></Link>
-      </div>
-
       <header className="lp-nav">
         <div className="lp-container lp-nav-inner">
           <Link to="/" className="lp-logo">
