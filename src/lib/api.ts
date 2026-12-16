@@ -1,4 +1,4 @@
-const BASE = 'http://localhost:3500'
+const BASE = 'https://school-manage-b0xg.onrender.com'
 
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
   const res = await fetch(`${BASE}${path}`, {
